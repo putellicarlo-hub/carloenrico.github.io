@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>carlo enrico — portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    background: #faf9f7;
+    color: #1a1a18;
+    min-height: 100vh;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 720px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── HERO ── */
+  .hero { padding: 2.5rem 0 0; text-align: center; }
+  .avatar {
+    width: 96px; height: 96px; border-radius: 50%;
+    margin: 0 auto 1.1rem; overflow: hidden;
+    background: #e8e0d5;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+  .handle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 400; letter-spacing: 0.3px;
+    color: #1a1a18;
+  }
+  .bio {
+    font-size: 13px; color: #888; margin-top: 7px;
+    line-height: 1.85; font-weight: 300; letter-spacing: 0.2px;
+  }
+  .socials {
+    display: flex; justify-content: center; gap: 18px;
+    margin-top: 1rem; padding-bottom: 1.25rem;
+  }
+  .soc {
+    width: 32px; height: 32px; display: flex;
+    align-items: center; justify-content: center;
+    color: #aaa; transition: color 0.2s; cursor: pointer;
+  }
+  .soc:hover { color: #1a1a18; }
+  .soc svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* ── NAV ── */
+  .nav {
+    display: flex; justify-content: center; gap: 32px;
+    border-bottom: 0.5px solid #e0ddd8;
+  }
+  .tab {
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    color: #999; padding: 9px 0; cursor: pointer;
+    border-bottom: 1.5px solid transparent;
+    margin-bottom: -0.5px; transition: all 0.2s; font-weight: 400;
+  }
+  .tab:hover { color: #1a1a18; }
+  .tab.active { color: #1a1a18; border-bottom-color: #1a1a18; }
+
+  /* ── PANELS ── */
+  .panel { display: none; padding: 2rem 0 1rem; }
+  .panel.active { display: block; }
+  .sec-intro {
+    font-size: 13px; color: #888; line-height: 1.9;
+    margin-bottom: 1.5rem; max-width: 420px; font-weight: 300;
+  }
+
+  /* ── FOTOS ── */
+  .filter-bar { display: flex; gap: 18px; margin-bottom: 1.25rem; }
+  .fil {
+    font-size: 10px; letter-spacing: 0.8px; text-transform: uppercase;
+    color: #aaa; cursor: pointer; padding-bottom: 3px;
+    border-bottom: 1px solid transparent; transition: all 0.2s;
+  }
+  .fil.active { color: #1a1a18; border-bottom-color: #1a1a18; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .iw {
+    overflow: hidden; border-radius: 6px; cursor: pointer;
+    background: #ece6de;
+  }
+  .iw img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.4s; filter: brightness(0.97);
+  }
+  .iw:hover img { transform: scale(1.04); filter: brightness(1); }
+
+  /* ── MARKETING ── */
+  .proj {
+    border: 0.5px solid #e0ddd8; border-radius: 12px;
+    overflow: hidden; margin-bottom: 12px;
+    background: #fff; transition: border-color 0.2s;
+  }
+  .proj:hover { border-color: #c8c4bc; }
+  .proj-hd {
+    padding: 1.1rem 1.4rem 0.9rem;
+    border-bottom: 0.5px solid #e0ddd8;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .proj-sector {
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    color: #aaa; margin-bottom: 5px;
+  }
+  .proj-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px; font-weight: 400; font-style: italic;
+    color: #1a1a18; line-height: 1.15;
+  }
+  .proj-arrow { font-size: 14px; color: #ccc; }
+  .proj-body { display: grid; grid-template-columns: 1fr 1fr; }
+  .pcol { padding: 1rem 1.4rem; }
+  .pcol + .pcol { border-left: 0.5px solid #e0ddd8; }
+  .col-lbl {
+    font-size: 10px; letter-spacing: 0.7px; text-transform: uppercase;
+    color: #aaa; margin-bottom: 9px;
+  }
+  .hl { display: flex; gap: 8px; margin-bottom: 5px; align-items: flex-start; }
+  .dot {
+    width: 3px; height: 3px; border-radius: 50%;
+    background: #bbb; margin-top: 7px; flex-shrink: 0;
+  }
+  .hlb { font-size: 12px; font-weight: 400; color: #1a1a18; line-height: 1.6; }
+  .hlt { font-size: 12px; color: #888; line-height: 1.6; font-weight: 300; }
+  .mv {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; color: #1a1a18; line-height: 1;
+  }
+  .ml {
+    font-size: 10px; color: #aaa; text-transform: uppercase;
+    letter-spacing: 0.5px; margin-top: 3px;
+  }
+  .mdiv { height: 0.5px; background: #e0ddd8; margin: 11px 0; }
+
+  /* ── SERVICE DESIGN ── */
+  .case {
+    border: 0.5px solid #e0ddd8; border-radius: 12px;
+    overflow: hidden; margin-bottom: 12px;
+    background: #fff; transition: border-color 0.2s;
+  }
+  .case:hover { border-color: #c8c4bc; }
+  .case-hd {
+    padding: 1.1rem 1.4rem; border-bottom: 0.5px solid #e0ddd8;
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 14px;
+  }
+  .case-client {
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    color: #aaa; margin-bottom: 5px;
+  }
+  .case-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400; font-style: italic;
+    color: #1a1a18; line-height: 1.2; margin-bottom: 4px;
+  }
+  .case-role { font-size: 11px; color: #aaa; font-weight: 300; }
+  .case-tag {
+    font-size: 10px; letter-spacing: 0.4px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px;
+    border: 0.5px solid #e0ddd8; color: #aaa; white-space: nowrap;
+    align-self: flex-start; flex-shrink: 0;
+  }
+  .case-body { display: grid; grid-template-columns: 1fr 1fr; }
+  .ccol { padding: 1rem 1.4rem; }
+  .ccol + .ccol { border-left: 0.5px solid #e0ddd8; }
+  .ins {
+    margin: 0 1.4rem 1rem; padding: 0.9rem 1.1rem;
+    border: 0.5px solid #e0ddd8; border-radius: 7px;
+    background: #faf9f7;
+  }
+  .ins-lbl {
+    font-size: 10px; letter-spacing: 0.7px; text-transform: uppercase;
+    color: #aaa; margin-bottom: 5px;
+  }
+  .ins-txt {
+    font-size: 12px; color: #1a1a18; line-height: 1.8;
+    font-weight: 300; font-style: italic;
+  }
+  .methods {
+    padding: 0.65rem 1.4rem 0.9rem;
+    border-top: 0.5px solid #e0ddd8;
+    display: flex; flex-wrap: wrap; gap: 5px;
+  }
+  .method {
+    font-size: 10px; color: #999; background: #f3f1ed;
+    padding: 3px 10px; border-radius: 20px; font-weight: 300;
+  }
+
+  /* ── CTA ── */
+  .cta-bar {
+    text-align: center; padding: 1.4rem 0 0.5rem;
+    border-top: 0.5px solid #e0ddd8; margin-top: 0.75rem;
+  }
+  .cta-sub {
+    font-size: 10px; color: #aaa; letter-spacing: 0.8px;
+    text-transform: uppercase; margin-bottom: 9px;
+  }
+  .cta-btn {
+    font-size: 13px; color: #1a1a18;
+    border-bottom: 0.5px solid #1a1a18; padding-bottom: 2px;
+    cursor: pointer; font-family: 'Jost', sans-serif;
+    font-weight: 300; background: none;
+    border-top: none; border-left: none; border-right: none;
+    transition: opacity 0.2s;
+  }
+  .cta-btn:hover { opacity: 0.6; }
+
+  /* ── LIGHTBOX ── */
+  .lb {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.92); z-index: 999;
+    align-items: center; justify-content: center; cursor: pointer;
+  }
+  .lb.open { display: flex; }
+  .lb img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 4px; }
+  .lb-close {
+    position: fixed; top: 20px; right: 24px;
+    color: rgba(255,255,255,0.6); font-size: 28px;
+    cursor: pointer; font-weight: 300; line-height: 1;
+    font-family: 'Jost', sans-serif;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .proj-body, .case-body { grid-template-columns: 1fr; }
+    .pcol + .pcol, .ccol + .ccol { border-left: none; border-top: 0.5px solid #e0ddd8; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="avatar">
+      <!-- Reemplazar src con la URL de tu foto de perfil -->
+      <img src="img/avatar.jpg" alt="carlo enrico" onerror="this.style.background='#d8d1c7'">
+    </div>
+    <div class="handle">carlo enrico</div>
+    <div class="bio">Digital marketing, service design & visual storytelling.<br>Barcelona-based, globally minded.</div>
+    <div class="socials">
+      <a href="https://instagram.com/carloenrico" target="_blank" class="soc" title="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://wa.me/" target="_blank" class="soc" title="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+      <a href="https://linkedin.com/in/carloenrico" target="_blank" class="soc" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="mailto:hola@carloenrico.com" class="soc" title="Email">
+        <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+      </a>
+    </div>
+    <nav class="nav">
+      <div class="tab active" onclick="go('fotos',this)">Fotos</div>
+      <div class="tab" onclick="go('marketing',this)">Marketing</div>
+      <div class="tab" onclick="go('service',this)">Service Design</div>
+    </nav>
+  </div>
+
+  <!-- ══ FOTOS ══ -->
+  <div id="fotos" class="panel active">
+    <p class="sec-intro">Editorial, fashion & lifestyle — una mirada sobre el cuerpo, la luz y el instante.</p>
+    <div class="filter-bar">
+      <span class="fil active" onclick="filt('all',this)">Todos</span>
+      <span class="fil" onclick="filt('fashion',this)">Fashion</span>
+      <span class="fil" onclick="filt('lifestyle',this)">Lifestyle</span>
+      <span class="fil" onclick="filt('portrait',this)">Portrait</span>
+    </div>
+    <div class="grid" id="gal">
+      <!-- Reemplazar src con rutas a tus imágenes en la carpeta img/ -->
+      <div class="iw" data-cat="fashion" style="height:320px;grid-row:span 2" onclick="openLb('img/CAR_7140.jpg')"><img src="img/CAR_7140.jpg" alt="fashion editorial" style="height:100%"></div>
+      <div class="iw" data-cat="portrait" style="height:154px" onclick="openLb('img/portrait_film.jpg')"><img src="img/portrait_film.jpg" alt="portrait film" style="height:100%"></div>
+      <div class="iw" data-cat="fashion" style="height:154px" onclick="openLb('img/CAR_6151.jpg')"><img src="img/CAR_6151.jpg" alt="fashion gothic" style="height:100%"></div>
+      <div class="iw" data-cat="portrait" style="height:154px" onclick="openLb('img/CAR_8916.jpg')"><img src="img/CAR_8916.jpg" alt="portrait editorial" style="height:100%"></div>
+      <div class="iw" data-cat="lifestyle" style="height:154px" onclick="openLb('img/CAR_7679.jpg')"><img src="img/CAR_7679.jpg" alt="lifestyle pink" style="height:100%"></div>
+      <div class="iw" data-cat="lifestyle" style="height:210px" onclick="openLb('img/beach_lifestyle.jpg')"><img src="img/beach_lifestyle.jpg" alt="beach lifestyle" style="height:100%"></div>
+      <div class="iw" data-cat="lifestyle" style="height:210px" onclick="openLb('img/CAR_6297.jpg')"><img src="img/CAR_6297.jpg" alt="lifestyle rocks" style="height:100%"></div>
+      <div class="iw" data-cat="fashion" style="height:210px" onclick="openLb('img/CAR_0659.jpg')"><img src="img/CAR_0659.jpg" alt="fashion field" style="height:100%"></div>
+      <div class="iw" data-cat="portrait" style="height:190px" onclick="openLb('img/CAR_9690.jpg')"><img src="img/CAR_9690.jpg" alt="portrait cream" style="height:100%"></div>
+      <div class="iw" data-cat="portrait" style="height:190px" onclick="openLb('img/CAR_9227.jpg')"><img src="img/CAR_9227.jpg" alt="portrait editorial" style="height:100%"></div>
+      <div class="iw" data-cat="lifestyle" style="height:190px" onclick="openLb('img/CAR_7769.jpg')"><img src="img/CAR_7769.jpg" alt="bw ocean" style="height:100%"></div>
+    </div>
+    <div class="cta-bar">
+      <div class="cta-sub">fotografía editorial & lifestyle</div>
+      <button class="cta-btn" onclick="window.open('https://cherrydeck.com/profile/carloenrico','_blank')">ver portfolio completo →</button>
+    </div>
+  </div>
+
+  <!-- ══ MARKETING ══ -->
+  <div id="marketing" class="panel">
+    <p class="sec-intro">Estrategia, contenido y comunidad — donde el storytelling auténtico genera resultados reales.</p>
+
+    <div class="proj">
+      <div class="proj-hd"><div><div class="proj-sector">Food & Beverage</div><div class="proj-title">Heladería Del Parque</div></div><span class="proj-arrow">↗</span></div>
+      <div class="proj-body">
+        <div class="pcol"><div class="col-lbl">Qué hice</div><div class="hl"><div class="dot"></div><div class="hlb">Voz de marca e identidad visual</div></div><div class="hl"><div class="dot"></div><div class="hlt">Estrategia de contenido UGC-driven</div></div><div class="hl"><div class="dot"></div><div class="hlt">Serie de campañas estacionales</div></div></div>
+        <div class="pcol"><div class="mv">+300%</div><div class="ml">Instagram engagement</div><div class="mdiv"></div><div class="mv">5+</div><div class="ml">Nuevas franquicias</div></div>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-hd"><div><div class="proj-sector">Retail & Fashion</div><div class="proj-title">Fashion Store</div></div><span class="proj-arrow">↗</span></div>
+      <div class="proj-body">
+        <div class="pcol"><div class="col-lbl">Qué hice</div><div class="hl"><div class="dot"></div><div class="hlb">Contenido editorial curado + influencers</div></div><div class="hl"><div class="dot"></div><div class="hlt">Comunidad de 50K+ seguidores</div></div><div class="hl"><div class="dot"></div><div class="hlt">Campaña de influencers exitosa</div></div></div>
+        <div class="pcol"><div class="mv">+150%</div><div class="ml">Ventas online</div><div class="mdiv"></div><div class="mv">50K+</div><div class="ml">Seguidores</div></div>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-hd"><div><div class="proj-sector">Healthcare</div><div class="proj-title">Dental Clinic</div></div><span class="proj-arrow">↗</span></div>
+      <div class="proj-body">
+        <div class="pcol"><div class="col-lbl">Qué hice</div><div class="hl"><div class="dot"></div><div class="hlb">Humanización de marca con testimonios</div></div><div class="hl"><div class="dot"></div><div class="hlt">Serie de contenido educativo</div></div><div class="hl"><div class="dot"></div><div class="hlt">TikTok desde cero</div></div></div>
+        <div class="pcol"><div class="mv">+45%</div><div class="ml">Turnos reservados</div><div class="mdiv"></div><div class="mv">0→TikTok</div><div class="ml">Nuevo canal</div></div>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-hd"><div><div class="proj-sector">Entertainment</div><div class="proj-title">Music Video</div></div><span class="proj-arrow">↗</span></div>
+      <div class="proj-body">
+        <div class="pcol"><div class="col-lbl">Qué hice</div><div class="hl"><div class="dot"></div><div class="hlb">Dirección creativa y estrategia social</div></div><div class="hl"><div class="dot"></div><div class="hlt">Lanzamiento coordinado multiplataforma</div></div><div class="hl"><div class="dot"></div><div class="hlt">Contenido behind-the-scenes</div></div></div>
+        <div class="pcol"><div class="mv">90K+</div><div class="ml">Views orgánicos</div><div class="mdiv"></div><div class="mv">Multi</div><div class="ml">Plataforma</div></div>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div class="cta-sub">¿Tenés un proyecto?</div>
+      <button class="cta-btn" onclick="window.location='mailto:hola@carloenrico.com'">hablemos →</button>
+    </div>
+  </div>
+
+  <!-- ══ SERVICE DESIGN ══ -->
+  <div id="service" class="panel">
+    <p class="sec-intro">Research, estrategia y diseño de experiencias — con marcas globales que buscan transformar insights en soluciones reales.</p>
+
+    <div class="case">
+      <div class="case-hd"><div><div class="case-client">Mandarin Oriental</div><div class="case-title">Loyalty Programme Redesign</div><div class="case-role">Senior Researcher · Emotional Driver Analysis</div></div><span class="case-tag">Luxury Hospitality</span></div>
+      <div class="case-body">
+        <div class="ccol"><div class="col-lbl">El desafío</div><div class="hl"><div class="dot"></div><div class="hlt">Loyalty frameworks puramente transaccionales</div></div><div class="hl"><div class="dot"></div><div class="hlb">Huéspedes UHNW exigen reconocimiento emocional</div></div><div class="hl"><div class="dot"></div><div class="hlt">Identificar drivers emocionales no satisfechos</div></div></div>
+        <div class="ccol"><div class="col-lbl">Resultados</div><div class="hl"><div class="dot"></div><div class="hlb">MVP lanzado nov. 2024, aprobado por CEO & COO</div></div><div class="hl"><div class="dot"></div><div class="hlt">Marco escalable para portfolio global</div></div><div class="hl"><div class="dot"></div><div class="hlt">Conversación interna transformada</div></div></div>
+      </div>
+      <div class="ins"><div class="ins-lbl">Key Insight</div><div class="ins-txt">"Los huéspedes UHNW valoran el acceso a experiencias curadas y el reconocimiento personal por encima de los rewards tradicionales."</div></div>
+      <div class="methods"><span class="method">emotional driver analysis</span><span class="method">behavioral segmentation</span><span class="method">journey mapping</span><span class="method">co-creation workshops</span></div>
+    </div>
+
+    <div class="case">
+      <div class="case-hd"><div><div class="case-client">McLaren Automotive</div><div class="case-title">MTC Visit Experience Blueprint</div><div class="case-role">Service Designer · Blueprinting & Workflow Mapping</div></div><span class="case-tag">Automotive</span></div>
+      <div class="case-body">
+        <div class="ccol"><div class="col-lbl">El desafío</div><div class="hl"><div class="dot"></div><div class="hlt">Frontstage premium, backstage fragmentado</div></div><div class="hl"><div class="dot"></div><div class="hlb">Sin visibilidad compartida entre equipos</div></div><div class="hl"><div class="dot"></div><div class="hlt">Proof of concept del valor del Service Design</div></div></div>
+        <div class="ccol"><div class="col-lbl">Resultados</div><div class="hl"><div class="dot"></div><div class="hlb">Blueprint current & future state del MTC</div></div><div class="hl"><div class="dot"></div><div class="hlt">Fricción operacional hecha visible</div></div><div class="hl"><div class="dot"></div><div class="hlt">Roadmap de mejoras priorizadas</div></div></div>
+      </div>
+      <div class="ins"><div class="ins-lbl">Key Artifact</div><div class="ins-txt">"Blueprint documentando el MTC visit experience a través de capas frontstage y backstage, revelando friction points y oportunidades de alineación."</div></div>
+      <div class="methods"><span class="method">service safari</span><span class="method">stakeholder interviews</span><span class="method">service blueprinting</span><span class="method">actor workflow mapping</span></div>
+    </div>
+
+    <div class="case">
+      <div class="case-hd"><div><div class="case-client">ASICS</div><div class="case-title">Consumer Research — New Category Launch</div><div class="case-role">Senior User Researcher · Cross-Market Qualitative Research</div></div><span class="case-tag">Sport & Lifestyle</span></div>
+      <div class="case-body">
+        <div class="ccol"><div class="col-lbl">El desafío</div><div class="hl"><div class="dot"></div><div class="hlt">Motivaciones distintas entre USA y Francia</div></div><div class="hl"><div class="dot"></div><div class="hlb">Research debía informar marketing y producto</div></div><div class="hl"><div class="dot"></div><div class="hlt">Outputs estructurados para equipos globales</div></div></div>
+        <div class="ccol"><div class="col-lbl">Resultados</div><div class="hl"><div class="dot"></div><div class="hlb">Insight prototype con 8 outputs estructurados</div></div><div class="hl"><div class="dot"></div><div class="hlt">Definió estrategia global de marketing</div></div><div class="hl"><div class="dot"></div><div class="hlt">Metodología replicable para futuros lanzamientos</div></div></div>
+      </div>
+      <div class="ins"><div class="ins-lbl">Key Insight</div><div class="ins-txt">"Patrones psicológicos de decisión revelaron diferencias marcadas por mercado, requiriendo posicionamiento diferenciado con coherencia global."</div></div>
+      <div class="methods"><span class="method">in-depth interviews</span><span class="method">behavioural driver mapping</span><span class="method">segmentation analysis</span><span class="method">insight clustering</span><span class="method">workshop facilitation</span></div>
+    </div>
+
+    <div class="cta-bar">
+      <div class="cta-sub">¿Hablamos de tu desafío?</div>
+      <button class="cta-btn" onclick="window.location='mailto:hola@carloenrico.com'">contame tu proyecto →</button>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<!-- Lightbox -->
+<div class="lb" id="lbox" onclick="closeLb()">
+  <span class="lb-close">×</span>
+  <img id="lbimg" src="" alt="">
+</div>
+
+<script>
+function go(id, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function filt(cat, el) {
+  document.querySelectorAll('.fil').forEach(f => f.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#gal .iw').forEach(i => {
+    i.style.display = (cat === 'all' || i.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+function openLb(src) {
+  document.getElementById('lbimg').src = src;
+  document.getElementById('lbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb() {
+  document.getElementById('lbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
